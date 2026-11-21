@@ -294,3 +294,11 @@ body { padding-bottom: 72px; }
 @media (min-width: 1000px) {
   .calc-layout #result { max-height: calc(100vh - 24px); overflow: auto; }
 }
+
+/* 最初の画面(2026-11-22) */
+h1 .nw { display: inline-block; }
+.unofficial { margin-bottom: 12px; }
+.data-note { font-size: 0.8rem; margin-top: -4px; }
+@media (max-width: 719px) {
+  .pr-bar { font-size: 0.78rem; }
+}

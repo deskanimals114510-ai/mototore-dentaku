@@ -256,7 +256,7 @@
     var bestOwned = rows.filter(function (r) { return Math.round(r.net) > 0 && !canTry(r); })[0] || null;
     var msg;
     if (!rows.length) {
-      msg = res.pending.length ? '回数や冊数などに1以上を入れると、すぐここに結果が出ます。' : '上の1で使うものを選ぶと、ここに月いくら得か損かが出ます。';
+      msg = res.pending.length ? '回数や冊数などに1以上を入れると、すぐここに結果が出ます。' : '1で使うものを選ぶと、ここに月いくら得か損かが出ます。';
     } else if (top && top === rows[0]) {
       msg = 'いちばん得が大きいのは' + NAMES[top.key] + 'です。入ると、入らない場合より' + gainPhrase(top.net) + '計算です。';
     } else if (top) {
