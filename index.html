@@ -23,7 +23,7 @@
 <script defer src="analytics.js"></script>
 <script defer src="app.js"></script>
 <script defer src="charts.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"元とれ電卓","url":"https://deskanimals114510-ai.github.io/mototore-dentaku/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"注文回数・読む冊数・聴く時間を入れると、Amazonの5つのサブスクが月いくら得か損かを計算する非公式ツール。","image":"https://deskanimals114510-ai.github.io/mototore-dentaku/og-image.jpg","datePublished":"2026-11-21","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Desk Animals Lab"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Amazonプライムは入るべき?月何回の注文で元が取れる?","acceptedAnswer":{"@type":"Answer","text":"会員でない人は、Amazon.co.jpが発送する3,500円未満の注文に送料460円(本州・四国)がかかります。月額600円なら、送料がかかる注文が月2回(送料920円)あれば、送料だけで会費を上回る計算です。3,500円以上にまとめられる注文は数えません。料金は2026年11月21日時点です。"}},{"@type":"Question","name":"Kindle+(キンドルアンリミテッド)はお得?月何冊で元が取れる?","acceptedAnswer":{"@type":"Answer","text":"月額980円です。読み放題の対象の本が買うと1冊700円なら、月2冊(1,400円)で月額を上回る計算です。読みたい本が対象かどうかで変わります。料金は2026年11月21日時点です。"}},{"@type":"Question","name":"オーディブルは必要?聴く時間で損益分岐点を計算すると?","acceptedAnswer":{"@type":"Answer","text":"毎月1冊を選べるスタンダードは月額880円、聴き放題のプレミアムは月額1,500円です。買うと1冊2,000円・約9時間の本なら、月1冊ならスタンダード、月12時間(約1.3冊)以上聴くとプレミアムの方が得になる計算です。料金は2026年11月21日時点です。"}},{"@type":"Question","name":"無料体験は2回目も使える?(プライム・Kindle+・オーディブル)","acceptedAnswer":{"@type":"Answer","text":"無料体験は対象の人だけが使えます。プライム・Kindle+(キンドルアンリミテッド)・オーディブルのどれも、前に使ったことがある人は対象にならない場合があり、対象かどうかは申し込みの画面で表示されます。期間が終わると自動で有料に切り替わるので、続けない場合は期間内に解約してください。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"元とれ電卓","url":"https://deskanimals114510-ai.github.io/mototore-dentaku/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"注文回数・読む冊数・聴く時間を入れると、Amazonの5つのサブスクが月いくら得か損かを計算する非公式ツール。","image":"https://deskanimals114510-ai.github.io/mototore-dentaku/og-image.jpg","datePublished":"2026-11-21","dateModified":"2026-12-25","publisher":{"@type":"Organization","name":"Desk Animals Lab"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Amazonプライムは入るべき?月何回の注文で元が取れる?","acceptedAnswer":{"@type":"Answer","text":"会員でない人は、Amazon.co.jpが発送する3,500円未満の注文に送料460円(本州・四国)がかかります。月額600円なら、送料がかかる注文が月2回(送料920円)あれば、送料だけで会費を上回る計算です。3,500円以上にまとめられる注文は数えません。料金は2026年11月21日時点です。"}},{"@type":"Question","name":"Kindle+(キンドルアンリミテッド)はお得?月何冊で元が取れる?","acceptedAnswer":{"@type":"Answer","text":"月額980円です。読み放題の対象の本が買うと1冊700円なら、月2冊(1,400円)で月額を上回る計算です。読みたい本が対象かどうかで変わります。料金は2026年11月21日時点です。"}},{"@type":"Question","name":"オーディブルは必要?聴く時間で損益分岐点を計算すると?","acceptedAnswer":{"@type":"Answer","text":"毎月1冊を選べるスタンダードは月額880円、聴き放題のプレミアムは月額1,500円です。買うと1冊2,000円・約9時間の本なら、月1冊ならスタンダード、月12時間(約1.3冊)以上聴くとプレミアムの方が得になる計算です。料金は2026年11月21日時点です。"}},{"@type":"Question","name":"無料体験は2回目も使える?(プライム・Kindle+・オーディブル)","acceptedAnswer":{"@type":"Answer","text":"無料体験は対象の人だけが使えます。プライム・Kindle+(キンドルアンリミテッド)・オーディブルのどれも、前に使ったことがある人は対象にならない場合があり、対象かどうかは申し込みの画面で表示されます。期間が終わると自動で有料に切り替わるので、続けない場合は期間内に解約してください。"}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -139,6 +139,7 @@
       </details>
       <div class="status-chips" role="group" aria-label="オーディブルの今の状態">
         <label class="chip"><input type="checkbox" id="have-audible"><span>オーディブルに今入っている</span></label>
+        <label class="chip" data-student="not"><input type="checkbox" id="listen-music"><span>Music Unlimited(個人プラン・ファミリーの契約者)に今入っている</span></label>
         <label class="chip"><input type="checkbox" id="tried-audible"><span>前に無料体験を使った</span></label>
       </div>
     </section>
@@ -151,7 +152,7 @@
         <div class="input-row"><input type="number" id="music-now" inputmode="numeric" min="0" step="10" value="0" aria-describedby="music-now-note"><span class="unit">円</span></div>
       </div>
       <div class="status-chips" role="group" aria-label="Music Unlimitedの今の状態">
-        <label class="chip"><input type="checkbox" id="have-music"><span>Music Unlimitedに今入っている</span></label>
+        <label class="chip"><input type="checkbox" id="have-music"><span>Music Unlimited(個人プラン・ファミリーの契約者)に今入っている</span></label>
         <label class="chip"><input type="checkbox" id="music-prime"><span>プライムかPrime Studentに今入っている(Music Unlimitedが会員の料金になります)</span></label>
         <label class="chip"><input type="checkbox" id="tried-music"><span>前に無料体験を使った</span></label>
       </div>
@@ -159,7 +160,7 @@
 
     <section class="panel" aria-labelledby="q-fee">
       <h2 id="q-fee">料金(ふだんは変えなくて大丈夫です)</h2>
-      <p class="hint asof">確認日:2026年11月21日。公式ページの料金(税込)を入れてあります(学生プランは下の注記を参照)。キャンペーンの料金は入れていません。</p>
+      <p class="hint asof">確認日:2026年11月21日。公式ページの料金(税込)を入れてあります(学生プランだけ12月25日に確認)。キャンペーンの料金は入れていません。</p>
       <details class="more">
         <summary>料金と前提を見る・直す</summary>
         <div class="fee-grid">
@@ -171,7 +172,7 @@
           <div class="field"><label for="fee-aud-p">オーディブル プレミアム(聴き放題) 月額</label><div class="input-row"><input type="number" id="fee-aud-p" inputmode="numeric" min="0" value="1500"><span class="unit">円</span></div></div>
           <div class="field" data-student="not"><label for="fee-music-member">Music Unlimited 個人(プライム会員) 月額</label><div class="input-row"><input type="number" id="fee-music-member" inputmode="numeric" min="0" value="1080"><span class="unit">円</span></div></div>
           <div class="field" data-student="not"><label for="fee-music-non">Music Unlimited 個人(会員でない) 月額</label><div class="input-row"><input type="number" id="fee-music-non" inputmode="numeric" min="0" value="1180"><span class="unit">円</span></div></div>
-          <div class="field" data-student="only" hidden><label for="fee-music-student">Music Unlimited 学生プラン 月額</label><span class="note" id="fee-music-student-note">公式ページの中で580円と680円の表記があるため、高い方で計算しています。申し込みの画面で確かめてください</span><div class="input-row"><input type="number" id="fee-music-student" inputmode="numeric" min="0" value="680" aria-describedby="fee-music-student-note"><span class="unit">円</span></div></div>
+          <div class="field" data-student="only" hidden><label for="fee-music-student">Music Unlimited 学生プラン 月額</label><span class="note" id="fee-music-student-note">2026年12月25日に公式の申し込みページで確認</span><div class="input-row"><input type="number" id="fee-music-student" inputmode="numeric" min="0" value="580" aria-describedby="fee-music-student-note"><span class="unit">円</span></div></div>
           <div class="field"><label for="ship-fee">会員でない時の送料(3,500円未満)</label><span class="note" id="ship-fee-note">北海道・九州・沖縄・離島は500円</span><div class="input-row"><input type="number" id="ship-fee" inputmode="numeric" min="0" value="460" aria-describedby="ship-fee-note"><span class="unit">円</span></div></div>
           <div class="field"><label for="rush-extra">会員でない時のお急ぎ便(3,500円以上の注文)</label><span class="note" id="rush-extra-note">北海道・九州・沖縄は550円</span><div class="input-row"><input type="number" id="rush-extra" inputmode="numeric" min="0" value="510" aria-describedby="rush-extra-note"><span class="unit">円</span></div></div>
         </div>
@@ -281,7 +282,8 @@
     <h2 id="music">Music Unlimitedは、今の音楽サブスクと比べる</h2>
     <figure class="spot"><img src="img/music.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></figure>
     <p><strong>Music Unlimitedは、今払っている音楽サブスクの月額と比べます</strong>(聴く時間をお金に換えるのは難しいため)。個人プランはプライム会員が月額1,080円、会員でない人が月額1,180円です(2026年11月21日時点)。プライム会員には、追加料金なしのAmazon Music Prime(シャッフル再生が中心)もあります。</p>
-    <p>学生プランは公式ページの中で580円と680円の表記があるため、この電卓では高い方の680円で計算しています。申し込みの画面で確かめてください。曲の数や使い勝手の違いは計算に入れていません。</p>
+    <p><strong>個人プランには、毎月1冊のオーディオブックも付いています</strong>(ファミリープランは契約者だけ、学生プランは対象外)。上で「聴く」も選ぶと、その1冊分も足して計算します。次の本を選ぶと、前の月の本は聴けなくなります。<a href="audible-plan/#music">オーディブルとの違い</a></p>
+    <p>学生プランは月額580円です(2026年12月25日に公式の申し込みページで確認)。音楽だけなら、100円安いMusic Standard(プライム会員980円、会員でない人1,080円)もあります。曲の数や使い勝手の違いは計算に入れていません。</p>
     <p class="calc-back"><button type="button" class="btn-back" data-use="use-music">今の音楽サブスクと比べる ↑</button></p>
 
     <h2 id="yearly">年額と月額、どっちが得?</h2>

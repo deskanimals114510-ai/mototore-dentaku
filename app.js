@@ -4,9 +4,9 @@
   'use strict';
 
   // 特別リンク(メンバー紹介)。形はアソシエイトのヘルプ(2026-11-21確認)のとおり。hrefはここだけで管理する
-  // プライム個人はメンバー紹介の一覧にないため、通常のリンク(member: false)
+  // プライム個人も無料体験の紹介の対象(料率表、2026-12-25確認)。対象はamazonprime?tag=の形のリンクだけ
   var LINKS = {
-    prime: { url: 'https://www.amazon.co.jp/amazonprime?tag=__TAG__', member: false },
+    prime: { url: 'https://www.amazon.co.jp/amazonprime?tag=__TAG__', member: true },
     student: { url: 'https://www.amazon.co.jp/b?node=2410972051&tag=__TAG__', member: true },
     kindle: { url: 'https://www.amazon.co.jp/kindle-dbs/hz/signup?tag=__TAG__', member: true },
     audible: { url: 'https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag=__TAG__', member: true },
@@ -99,6 +99,8 @@
       musicMember: num('fee-music-member'), musicNon: num('fee-music-non'), musicStudent: num('fee-music-student')
     };
     var haveAnyPrime = checked('have-prime') || checked('music-prime') || (isStudent && checked('have-student'));
+    // オーディオブック月1冊の特典は個人プランだけ(学生プランは対象外)
+    var haveMusic = !isStudent && ((used('use-music') && checked('have-music')) || (used('use-listen') && checked('listen-music')));
     var rows = [];
     var pending = [];  // 選んだがまだ数字が0のサービス
     var bands = { order_band: 'off', read_band: 'off', listen_band: 'off', music_band: 'off' };
@@ -160,17 +162,21 @@
       }
       var audBooks = hours / bookHours;
       var audPrice = num('aud-price');
-      var netS = Math.min(audBooks, 1) * audPrice - p.audS;
-      var netP = audBooks * audPrice - p.audP;
+      // Music Unlimited(個人)に入っている人は月1冊がもう付いているので、2冊目からの分だけ数える
+      var freeBook = haveMusic ? 1 : 0;
+      var needBooks = Math.max(audBooks - freeBook, 0);
+      var netS = Math.min(needBooks, 1) * audPrice - p.audS;
+      var netP = needBooks * audPrice - p.audP;
       var premium = Math.round(netP) > Math.round(netS);
       var audPlan = premium ? 'プレミアム(聴き放題)' : 'スタンダード(毎月1冊)';
       var even = '';
       if (audPrice > 0) {
         // プレミアムがスタンダードより得になる聴く時間: 冊数 > 1 + (プレミアム−スタンダード)/1冊の値段
-        var switchHours = Math.floor(bookHours * (1 + (p.audP - p.audS) / audPrice) + 1e-9) + 1;
-        even = (premium ? 'プレミアム(聴き放題の対象の作品だけ)の方が得なので、プレミアムで計算しています。' : (audPrice > p.audS ? 'スタンダードは、月1冊聴けば月額を上回る計算です。' : '')) +
-          '1冊' + yen(audPrice) + 'なら、月' + count(switchHours) + '時間以上聴くとプレミアムの方が得です。';
+        var switchHours = Math.floor(bookHours * (1 + freeBook + (p.audP - p.audS) / audPrice) + 1e-9) + 1;
+        even = (premium ? 'プレミアム(聴き放題の対象の作品だけ)の方が得なので、プレミアムで計算しています。' : (audPrice > p.audS && !haveMusic ? 'スタンダードは、月1冊聴けば月額を上回る計算です。' : '')) +
+          '1冊' + yen(audPrice) + 'なら、月' + count(switchHours) + '時間以上聴くと、スタンダードよりプレミアムの方が得です。';
       }
+      if (haveMusic) even = 'Music Unlimitedの月1冊を先に使い、2冊目からの分で計算しています。' + even;
       rows.push({
         key: 'audible', net: premium ? netP : netS, fee: premium ? p.audP : p.audS, plan: audPlan,
         used: checked('have-audible'), tried: checked('tried-audible'),
@@ -188,10 +194,15 @@
     else if (used('use-music')) {
       var musicFee = isStudent ? p.musicStudent : (haveAnyPrime ? p.musicMember : p.musicNon);
       var musicPlan = isStudent ? '学生プラン' : (haveAnyPrime ? '個人プラン(プライム会員の料金)' : '個人プラン(会員でない料金)');
+      // 聴く時間が入っていれば、付いてくる月1冊の分も足す
+      var bookCounts = !isStudent && used('use-listen') && hours > 0;
+      // オーディブルに入っている人は月1冊をもう聴けるので、足さない
+      var musicBook = bookCounts && !checked('have-audible') ? Math.min(audBooks, 1) * audPrice : 0;
       rows.push({
-        key: 'music', net: musicNow - musicFee, fee: musicFee, plan: musicPlan,
-        used: checked('have-music'), tried: checked('tried-music'),
-        detail: '今の音楽サブスク' + yen(musicNow) + '−' + musicPlan + yen(musicFee),
+        key: 'music', net: musicNow - musicFee + musicBook, fee: musicFee, plan: musicPlan,
+        used: checked('have-music') || checked('listen-music'), tried: checked('tried-music'),
+        detail: '今の音楽サブスク' + yen(musicNow) + '−' + musicPlan + yen(musicFee) + (musicBook ? '+付いてくる月1冊のオーディオブック' + yen(musicBook) : ''),
+        extra: !bookCounts || haveMusic ? '' : musicBook ? 'オーディブルと同じ1冊目の本を数えています。月1冊までなら、両方に入っても得は増えません。次の本を選ぶと、前の月の本は聴けなくなります。' : '個人プランには月1冊のオーディオブックも付きます。オーディブルに入っているので、その分は足していません。',
         even: (!isStudent && !haveAnyPrime) ? 'プライムに入っている場合、Music Unlimitedは月額' + yen(p.musicMember) + 'になります。' : (isStudent ? '学生プランは在学の確認が必要です。' : '')
       });
     }
