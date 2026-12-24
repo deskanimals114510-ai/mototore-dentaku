@@ -167,7 +167,7 @@
       var even = '';
       if (audPrice > 0) {
         // プレミアムがスタンダードより得になる聴く時間: 冊数 > 1 + (プレミアム−スタンダード)/1冊の値段
-        var switchHours = Math.ceil(bookHours * (1 + (p.audP - p.audS) / audPrice));
+        var switchHours = Math.floor(bookHours * (1 + (p.audP - p.audS) / audPrice) + 1e-9) + 1;
         even = (premium ? 'プレミアム(聴き放題の対象の作品だけ)の方が得なので、プレミアムで計算しています。' : (audPrice > p.audS ? 'スタンダードは、月1冊聴けば月額を上回る計算です。' : '')) +
           '1冊' + yen(audPrice) + 'なら、月' + count(switchHours) + '時間以上聴くとプレミアムの方が得です。';
       }
