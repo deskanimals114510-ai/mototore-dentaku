@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>オーディブルのスタンダードとプレミアムの違い、どっちが得?聴く時間で計算|元とれ電卓</title>
-<meta name="description" content="オーディブルのスタンダードプラン(月880円)とプレミアムプラン(月1,500円)はどっちが得か。月に聴く時間と1冊の値段を入れると、得なほうと差額が出ます。聴き放題の対象や休会など、2つのプランの違いも表で比べます。個人が作った非公式ツールです。">
+<title>オーディブルのスタンダードとプレミアムどっち?月何冊で元が取れるか計算|元とれ電卓</title>
+<meta name="description" content="オーディブルのスタンダードプラン(月880円)とプレミアムプラン(月1,500円)はどっちが得か。月何冊・何時間聴くと元が取れるかを、冊数別の表と電卓で確かめられます。聴き放題の対象の見分け方や休会など、2つのプランの違いも比べます。個人が作った非公式ツールです。">
 <link rel="canonical" href="https://deskanimals114510-ai.github.io/mototore-dentaku/audible-plan/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="元とれ電卓">
-<meta property="og:title" content="オーディブルのスタンダードとプレミアム、どっち?">
+<meta property="og:title" content="オーディブルのスタンダードとプレミアム、月何冊でどっちが得?">
 <meta property="og:description" content="月に聴く時間を入れると、880円と1,500円のどちらのプランが得かを計算します。個人が作った非公式ツールです。">
 <meta property="og:url" content="https://deskanimals114510-ai.github.io/mototore-dentaku/audible-plan/">
 <meta property="og:image" content="https://deskanimals114510-ai.github.io/mototore-dentaku/og-image.jpg">
@@ -25,6 +25,7 @@ body { padding-bottom: 0; }
 .radio-row { display: flex; flex-wrap: wrap; }
 .plan-table th { min-width: 6em; }
 #plan-chart { margin: 12px 0; }
+#books-table th[scope=col] { white-space: nowrap; }
 #plan-chart .rc-row { grid-template-columns: 7.2em 1fr 7em; padding: 3px 0; }
 #offer { margin-top: 12px; }
 #music { scroll-margin-top: 16px; }
@@ -33,7 +34,7 @@ body { padding-bottom: 0; }
 </style>
 <script defer src="../analytics.js"></script>
 <script defer src="plan.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"オーディブルのプラン計算","url":"https://deskanimals114510-ai.github.io/mototore-dentaku/audible-plan/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"月に聴く時間と1冊の値段から、オーディブルのスタンダードプランとプレミアムプランのどちらが得かを計算する非公式ツール。","datePublished":"2026-12-24","dateModified":"2026-12-25","publisher":{"@type":"Organization","name":"Desk Animals Lab"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"元とれ電卓","item":"https://deskanimals114510-ai.github.io/mototore-dentaku/"},{"@type":"ListItem","position":2,"name":"オーディブルのプラン計算"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"オーディブルのプラン計算","url":"https://deskanimals114510-ai.github.io/mototore-dentaku/audible-plan/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"月に聴く時間と1冊の値段から、オーディブルのスタンダードプランとプレミアムプランのどちらが得かを計算する非公式ツール。","datePublished":"2026-12-24","dateModified":"2026-12-28","publisher":{"@type":"Organization","name":"Desk Animals Lab"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"元とれ電卓","item":"https://deskanimals114510-ai.github.io/mototore-dentaku/"},{"@type":"ListItem","position":2,"name":"オーディブルのプラン計算"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -49,9 +50,9 @@ body { padding-bottom: 0; }
 </header>
 <main id="main">
 <div class="wrap">
-  <h1>オーディブルの<span class="nw">スタンダードと</span><span class="nw">プレミアムの違い、</span><span class="nw">どっちが得?</span><br><span class="h1-sub">聴く時間を入れると、得なほうが出る</span></h1>
+  <h1>オーディブルの<span class="nw">スタンダードと</span><span class="nw">プレミアム、</span><span class="nw">どっちが得?</span><br><span class="h1-sub">月何冊・何時間で元が取れるかを計算</span></h1>
   <p class="lead">オーディブル(Audible)は、本を声で聴けるAmazonのサービスです。スタンダード(月880円)は全作品から月1冊、プレミアム(月1,500円)は対象の本が聴き放題です。</p>
-  <p class="lead"><b>月1冊ならスタンダード。聴き放題の対象の本を月2冊以上聴くなら、プレミアムが得な計算です</b>(2冊目からの値段が、月額の差620円を超える時)。買うと1冊2,000円・約9時間の本なら、2冊目を3時間ほど聴いた月12時間が分かれ目。月4時間未満なら、どちらも得になりません。</p>
+  <p class="lead"><b>月1冊ならスタンダード。聴き放題の対象の本を月2冊以上聴くなら、プレミアムが得な計算です</b>(1冊750円を超える本の時)。買うと1冊2,000円・約9時間の本なら、2冊目を3時間ほど聴いた月12時間が分かれ目。月4時間未満なら、どちらも得になりません。</p>
   <p class="lead">これは音楽サブスクに払っていない人の目安です。払っている人は、<a href="#music">Music Unlimitedに付く月1冊</a>を使うほうが安いことがあります。</p>
   <p class="unofficial">個人が作った非公式ツールです(Amazon・Audibleの公式ではありません)。オーディブルの料金は2026年12月24日、Music Unlimitedは12月25日時点・税込。</p>
 
@@ -62,13 +63,13 @@ body { padding-bottom: 0; }
       <p class="hint">最初は例の数字が入っています。変えるとすぐ結果が変わります。入力した数字そのものは外に送りません(<a href="../privacy/">データの扱い</a>)。</p>
       <div class="field">
         <label for="hours">買ってでも聴きたい本を、月に何時間聴く?</label>
-        <span class="note" id="hours-note">1日30分×20日=10時間。なんとなく聴くだけの本の時間は入れないでください。</span>
+        <span class="note" id="hours-note">1日30分×20日=10時間。冊数で考えるなら、冊数×「1冊を何時間で聴き終える?」の時間を入れます(9時間の本を2冊なら18時間)。なんとなく聴くだけの本の時間は入れないでください。</span>
         <div class="stepper"><button type="button" class="step" data-step="-2" aria-label="聴く時間を2時間減らす">−2</button><input type="number" id="hours" inputmode="decimal" min="0" max="744" step="any" value="10" aria-describedby="hours-note"><button type="button" class="step" data-step="2" aria-label="聴く時間を2時間増やす">+2</button><span class="unit">時間</span></div>
         <p class="inline-result"><span id="quick"></span> <a href="#result">結果を見る↓</a></p>
       </div>
       <fieldset class="field" aria-describedby="share-note">
         <legend class="label">聴きたい本は、聴き放題の対象?</legend>
-        <span class="note" id="share-note">Audibleの作品ページで確かめられます。</span>
+        <span class="note" id="share-note">Audibleのサイトで検索すると分かります(<a href="#taisho">見分け方</a>)。</span>
         <div class="radio-row">
           <label class="chip"><input type="radio" name="share" value="1"><span>ほとんど対象</span></label>
           <label class="chip"><input type="radio" name="share" value="0.5"><span>半分くらい</span></label>
@@ -124,13 +125,14 @@ body { padding-bottom: 0; }
   <p id="live" class="vh" role="status"></p>
 
   <div class="content">
-    <h2>2つのプランの違い</h2>
+    <h2>スタンダードとプレミアムの違い</h2>
     <p>いちばん大きな違いは、<b>スタンダードは全作品から月1冊を選べて、プレミアムは対象の作品だけが聴き放題</b>なことです。聴きたい本が決まっている人は、先にその本が聴き放題の対象かを見ると早く決まります。</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="2つのプランの違いの表">
     <table class="plan-table">
       <thead><tr><th scope="col">くらべる点</th><th scope="col">スタンダード</th><th scope="col">プレミアム</th></tr></thead>
       <tbody>
         <tr><th scope="row">月額</th><td>880円</td><td>1,500円</td></tr>
+        <tr><th scope="row">12か月分</th><td>10,560円</td><td>18,000円(差は7,440円)</td></tr>
         <tr><th scope="row">聴ける本</th><td>全作品から毎月1冊</td><td>対象の作品が聴き放題</td></tr>
         <tr><th scope="row">選ばない月</th><td>翌月に持ち越せない</td><td>―(冊数の決まりなし)</td></tr>
         <tr><th scope="row">単品で買う時の割引</th><td>なし</td><td>30%引き</td></tr>
@@ -142,6 +144,40 @@ body { padding-bottom: 0; }
     </div>
     <p class="asof">2026年12月24日に、Audible公式の会員プランのページと、休会のヘルプで確認。単品で買った本は、どちらも退会後に聴けます。</p>
 
+    <h2 id="nansatsu">月何冊・何時間聴けば、プレミアムが得?</h2>
+    <p><b>1冊2,000円の本なら、月1冊はスタンダード、聴き放題の対象の本を月2冊以上聴くならプレミアムが得な計算です。</b>下の表は、全部が対象の本の場合です。元が取れるだけなら、どちらのプランも月1冊で足ります(プレミアムは対象の本の場合)。会員にならずに1冊ずつ買う場合と比べると、こうなります。</p>
+    <table id="books-table">
+      <thead><tr><th scope="col">月の冊数</th><th scope="col">スタンダード</th><th scope="col">プレミアム</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1冊</th><td><b>1,120円 得</b></td><td>500円 得</td></tr>
+        <tr><th scope="row">2冊</th><td>1,120円 得</td><td><b>2,500円 得</b></td></tr>
+        <tr><th scope="row">3冊</th><td>1,120円 得</td><td><b>4,500円 得</b></td></tr>
+      </tbody>
+    </table>
+    <p class="small">スタンダードで聴けるのは月1冊なので、2冊目からは買う計算です。</p>
+    <p><b>音楽サブスクに払っている人は、この表と答えが変わります。</b>Music Unlimitedの月1冊が付く人は、月1冊ならどちらも足さなくてよく、月2冊ならスタンダード、3冊からプレミアムが得な計算です(2,000円の対象の本の場合)。ほかの音楽サブスクの人は、<a href="#music">Music Unlimitedに替える場合</a>も比べてください。</p>
+    <h3>1冊の値段で、必要な冊数が変わる</h3>
+    <table>
+      <thead><tr><th scope="col">1冊ずつ買う値段</th><th scope="col">プレミアムが得になる冊数(月)</th><th scope="col">時間で見ると(月)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">700円</th><td>3冊から</td><td>20時間以上</td></tr>
+        <tr><th scope="row">1,000円</th><td>2冊から</td><td>15時間以上</td></tr>
+        <tr><th scope="row">1,500円</th><td>2冊から</td><td>13時間以上</td></tr>
+        <tr><th scope="row">2,000円</th><td>2冊から</td><td>12時間以上</td></tr>
+        <tr><th scope="row">3,000円</th><td>2冊から</td><td>11時間以上</td></tr>
+      </tbody>
+    </table>
+    <p>冊数は、最後まで聴いた場合です。時間は、2冊目を途中まで聴いた分も値段に数えるので、2冊分の18時間より短くなります(1冊約9時間、全部が対象の本、音楽サブスクに払っていない場合)。700円の本を月2冊までなら、どちらのプランも得になりません。</p>
+    <p>例えば、2,000円・約9時間の対象の本を通勤で1日30分、月20日聴くと、10時間で約1.1冊です。この場合はスタンダードのほうが月398円得です。1.5倍速なら約1.7冊になり、プレミアムのほうが月713円得になります。</p>
+
+    <h2 id="taisho">聴き放題の対象かを見分ける方法</h2>
+    <p>Audibleのサイトで、聴きたい本の題名か著者名を検索します。会員にならなくても調べられます。値段と再生時間も出るので、<a href="#q-h">電卓</a>にそのまま入れられます。</p>
+    <ul>
+      <li><b>パソコンの画面:</b>対象の本には「プレミアムプラン聴き放題対象」と出ます。対象外の本のボタンは「会員登録で30％OFF」です。</li>
+      <li><b>スマホの画面:</b>「聴き放題対象」の文字が出ないことがあります。ボタンが「無料体験を試す」なら対象、「会員登録で30％OFF」なら対象外が目安です。</li>
+    </ul>
+    <p class="asof">2026年12月28日に、ログインしていない状態のAudible公式サイトで確認(会員でログインした時の画面とアプリは確認していません)。表示の言葉や、対象の本は変わることがあります。</p>
+
     <h2 id="music">音楽サブスクも払っているなら、Music Unlimitedの月1冊も候補</h2>
     <p><b>Music Unlimitedの個人プランには、毎月1冊のオーディオブックが付いています。</b>オーディブルの会員でなくても使えます。本はAmazon Musicアプリで選び、Audibleアプリでも聴けます。月額はプライム会員が1,080円、会員でない人が1,180円です。プライム会員には年額10,800円(月900円にあたる)もあります。</p>
     <ul>
@@ -152,23 +188,11 @@ body { padding-bottom: 0; }
     <p>違いは、本が残るかどうかです。スタンダードで選んだ本は会員の間ずっと聴けますが、Music Unlimitedは<b>次の本を選ぶと、前の月の本が聴けなくなります</b>。どちらも、やめると聴けなくなります。対象は個人プランと、ファミリープランの契約者本人だけです。100円安いMusic Standard(プライム会員980円)には、オーディオブックは付きません。</p>
     <p class="asof">2026年12月25日に、Audible公式ヘルプとAmazon Musicの申し込みページで確認。</p>
 
-    <h2>分かれ目は月11〜15時間(1冊の値段別)</h2>
-    <p>2冊目からの本がプレミアムの差額620円を上回ると、プレミアムのほうが得になります。約9時間の本で、聴きたい本が全部対象で、音楽サブスクに払っていない場合です。</p>
-    <table>
-      <thead><tr><th scope="col">1冊ずつ買う値段</th><th scope="col">プレミアムが得になる時間(月)</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">1,000円</th><td>15時間以上</td></tr>
-        <tr><th scope="row">1,500円</th><td>13時間以上</td></tr>
-        <tr><th scope="row">2,000円</th><td>12時間以上</td></tr>
-        <tr><th scope="row">3,000円</th><td>11時間以上</td></tr>
-        <tr><th scope="row">4,000円</th><td>11時間以上</td></tr>
-      </tbody>
-    </table>
     <h2>倍速で聴く人は、もっと短い時間で分かれる</h2>
     <p>同じ時間でも聴ける冊数が増えるためです。9時間・2,000円の本なら、1.5倍速(1冊6時間)で<b>月8時間以上</b>、2倍速(1冊4.5時間)で<b>月6時間以上</b>からプレミアムのほうが得になります。</p>
 
     <h2>聴きたい本が対象外だと、答えが変わる</h2>
-    <p>プレミアムで聴き放題になるのは対象の作品だけです。聴きたい本の半分が対象外なら、プレミアムが得になるのは<b>月19時間以上</b>まで延びます(2,000円・9時間の本、対象外の本は30%引きで買う計算)。ほとんどが対象外なら、全作品から選べるスタンダードが合いやすくなります。</p>
+    <p>プレミアムで聴き放題になるのは対象の作品だけです。聴きたい本の半分が対象外なら、プレミアムが得になるのは<b>月19時間以上</b>まで延びます(2,000円・9時間の本、対象外の本は30%引きで買う計算)。月1冊だけでその本が対象外なら、スタンダードは月1,120円の得、プレミアムは30%引きで買っても月900円の損です。ほとんどが対象外なら、全作品から選べるスタンダードが合いやすくなります。</p>
 
     <h2>どちらも得にならない聴き方もある</h2>
     <p>2,000円・約9時間の本を月4時間未満しか聴かないなら、どちらのプランも月額を上回りません。Amazonのアカウントがあれば、会員にならなくても1冊ずつ買えます。買った本は退会を気にせず聴けます。お住まいの自治体の電子図書館で、オーディオブックを無料で借りられる場合もあります。</p>
