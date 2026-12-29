@@ -122,7 +122,7 @@
       <h2 id="q-listen"><img src="img/audible.webp" width="640" height="480" alt="" class="q-icon">聴く(オーディブル)</h2>
       <div class="field">
         <label for="aud-hours" data-name="聴く時間">オーディブルがなければ買って聴く本を、月に何時間聴く?</label>
-        <span class="note" id="aud-hours-note">1日30分×20日=10時間。買ってまで聴かない本の時間は入れないでください。</span>
+        <span class="note" id="aud-hours-note">1日30分×20日=10時間。買ってまで聴かない本の時間は入れないでください。聴き放題のプレミアム(月1,500円)は、聴く本が全部、聴き放題の対象だとして計算します。対象外の本が混ざる人は、<a href="audible-plan/">オーディブルだけの計算</a>へ。</span>
         <div class="stepper"><button type="button" class="step" data-target="aud-hours" data-step="-5" aria-label="聴く時間を5時間減らす">−5</button><input type="number" id="aud-hours" inputmode="numeric" min="0" step="1" value="0" aria-describedby="aud-hours-note"><button type="button" class="step" data-target="aud-hours" data-step="5" aria-label="聴く時間を5時間増やす">+5</button><span class="unit">時間</span></div>
       </div>
       <details class="more">
@@ -212,16 +212,16 @@
     </ul>
   </section>
 
-  <div class="sticky-result" id="sticky-result" hidden><a href="#result" id="sticky-link"><span id="sticky-text"></span><span class="sticky-go">結果へ ↓</span></a></div>
+  <div class="sticky-result" id="sticky-result" hidden><a href="#result" id="sticky-link"><span id="sticky-text"></span><span class="sticky-go">結果を見る</span></a></div>
 
   <section class="quick-answers" aria-labelledby="qa-h">
     <h2 id="qa-h">何回・何冊で元が取れる?(損益分岐点の目安、2026年12月29日時点の料金)</h2>
-    <p class="small">元が取れる=入って浮くお金が月額より多いこと。下の回数・冊数を超えると、入った方が得になる計算です。</p>
+    <p class="small">元が取れる=入って浮くお金が月額より多いこと。下の回数・冊数以上なら、入った方が得になる計算です。</p>
     <ul>
       <li><a href="#prime">プライム(月額600円)</a>:送料がかかる注文が<b>月2回以上</b>なら入った方が得</li>
       <li><a href="#student">Prime Student(月額300円)</a>:送料がかかる注文が<b>月1回以上</b>なら得</li>
       <li><a href="#kindle">Kindle+(月額980円)</a>:読み放題の対象の本(買うと1冊700円・仮の値)を<b>月2冊以上</b>読むなら得</li>
-      <li><a href="#audible">オーディブル</a>:買うと1冊2,000円・約9時間の本なら、<b>月1冊はスタンダード(880円)、月12時間以上ならプレミアム(1,500円)</b>が得</li>
+      <li><a href="#audible">オーディブル</a>:買うと1冊2,000円・約9時間の本なら、<b>月1冊はスタンダード(880円)、月12時間以上ならプレミアム(1,500円)</b>が得(プレミアムは、全部が聴き放題の対象の場合)</li>
       <li><a href="#music">Music Unlimited</a>:今払っている音楽サブスクの月額と比べる</li>
     </ul>
     <p class="calc-back"><a href="#q-pick">自分の数字で計算する ↑</a></p>

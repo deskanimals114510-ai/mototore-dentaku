@@ -42,7 +42,13 @@
     var el = document.getElementById(id);
     if (!el) return 0;
     var raw = String(el.value).replace(/[,，]/g, '').trim();
-    if (raw === '') return 0;
+    if (raw === '') {
+      // 料金や1冊の値段のように既定値がある欄は、空のままなら既定値で計算する(0円として「得」と出さないため)
+      var def = parseFloat(el.defaultValue);
+      if (!(def > 0)) return 0;
+      if (fixMode) { el.value = String(def); noteAdjusted(id, def); }
+      return def;
+    }
     var v = parseFloat(raw);
     if (!isFinite(v)) v = 0;
     var fixed = v;
@@ -51,10 +57,13 @@
     if (opts && opts.int) fixed = Math.floor(fixed);
     if (fixed !== v && fixMode) {
       el.value = String(fixed);
-      var lab = document.querySelector('label[for="' + id + '"]');
-      adjusted.push((lab && lab.dataset.name ? lab.dataset.name : (lab ? lab.textContent.replace(/[?？]$/, '') : id)) + 'を' + fixed.toLocaleString('ja-JP') + 'に');
+      noteAdjusted(id, fixed);
     }
     return fixed;
+  }
+  function noteAdjusted(id, v) {
+    var lab = document.querySelector('label[for="' + id + '"]');
+    adjusted.push((lab && lab.dataset.name ? lab.dataset.name : (lab ? lab.textContent.replace(/[?？]$/, '') : id)) + 'を' + v.toLocaleString('ja-JP') + 'に');
   }
   function used(id) { return checked(id); }
   function checked(id) {
@@ -123,6 +132,8 @@
       rows.push({
         key: primeKey, net: shopValue - primeFee, fee: primeFee,
         used: isStudent ? (checked('have-student') || checked('have-prime')) : checked('have-prime'),
+        // 学生で、今入っているのが通常のプライムの時は、名前を取り違えないように今の会費での額も持たせる
+        primeNow: isStudent && checked('have-prime') && !checked('have-student') ? { net: shopValue - p.prime, diff: p.prime - p.student } : null,
         tried: checked(isStudent ? 'tried-student' : 'tried-prime'),
         detail: '送料' + yen(smallOrders * shipFee) + (rushOrders ? '+お急ぎ便など' + yen(rushOrders * rushExtra) : '') + (videoValue ? '+見放題など' + yen(videoValue) : '') + '−会費' + yen(primeFee),
         even: pe ? '送料がかかる注文が月' + count(pe) + '回以上なら、送料だけで入った方が得になる計算です。' : '',
@@ -178,7 +189,7 @@
       }
       if (haveMusic) even = 'Music Unlimitedの月1冊を先に使い、2冊目からの分で計算しています。' + even;
       rows.push({
-        key: 'audible', net: premium ? netP : netS, fee: premium ? p.audP : p.audS, plan: audPlan,
+        key: 'audible', net: premium ? netP : netS, fee: premium ? p.audP : p.audS, plan: audPlan, allCovered: premium,
         used: checked('have-audible'), tried: checked('tried-audible'),
         detail: '月約' + (Math.round(audBooks * 10) / 10).toLocaleString('ja-JP') + '冊(' + count(hours) + '時間÷1冊' + count(bookHours) + '時間)。スタンダード' + signed(netS) + '/プレミアム' + signed(netP),
         even: even
@@ -265,17 +276,29 @@
     var nProfit = rows.filter(function (r) { return Math.round(r.net) > 0; }).length;
 
     var bestOwned = rows.filter(function (r) { return Math.round(r.net) > 0 && !canTry(r); })[0] || null;
+    // いちばん得なものと同じ額のもの(片方だけを「いちばん」と言わないため)
+    var ties = top ? rows.filter(function (r) { return Math.round(r.net) === Math.round(top.net) && (top === rows[0] || canTry(r)); }) : [];
+    var tieNames = ties.map(function (r) { return SHORT[r.key]; }).join('・');
     var msg;
     if (!rows.length) {
       msg = res.pending.length ? '回数や冊数などに1以上を入れると、すぐここに結果が出ます。' : '1で使うものを選ぶと、ここに月いくら得か損かが出ます。';
+    } else if (ties.length > 1) {
+      msg = (top === rows[0] ? '' : '今入っておらず無料体験を使ったことがないものの中では、') + tieNames + 'が同じ額で、いちばん得が大きい計算です。入ると、入らない場合よりそれぞれ' + gainPhrase(top.net) + '計算です。';
     } else if (top && top === rows[0]) {
       msg = 'いちばん得が大きいのは' + NAMES[top.key] + 'です。入ると、入らない場合より' + gainPhrase(top.net) + '計算です。';
     } else if (top) {
       msg = '今入っておらず無料体験を使ったことがないものの中では、' + NAMES[top.key] + 'がいちばん得が大きく、' + gainPhrase(top.net) + '計算です。';
+    } else if (bestOwned && bestOwned.primeNow) {
+      msg = '今入っているプライムは、入らない場合より' + gainPhrase(bestOwned.primeNow.net) + '計算です。' +
+        (bestOwned.primeNow.diff > 0 ? 'Prime Studentの会費なら月' + yen(bestOwned.primeNow.diff) + '安く、' : 'Prime Studentの会費なら、') + gainPhrase(bestOwned.net) + '計算です。';
     } else if (bestOwned) {
       msg = (bestOwned.used ? '今入っている' : '前に無料体験を使った') + NAMES[bestOwned.key] + 'は、入らない場合より' + gainPhrase(bestOwned.net) + '計算です。';
     } else {
       msg = '入力した使い方では、料金を上回る計算のサービスはありません(送料・本・音楽の差だけで比べています)。';
+    }
+    // プレミアムの額は、聴く本が全部、聴き放題の対象の時の額
+    if ((ties.length ? ties : bestOwned && !top ? [bestOwned] : []).some(function (r) { return r.allCovered; })) {
+      msg += 'オーディブルの額は、聴く本が全部、聴き放題の対象の場合です。';
     }
     if (rows.length && res.pending.length) {
       msg += res.pending.map(function (k) { return SHORT[k]; }).join('・') + 'は、1以上を入れると計算します。';
@@ -301,6 +324,13 @@
       topBox.appendChild(art);
       topBox.appendChild(text('h3', '', 'まず無料体験で試すなら:' + NAMES[top.key]));
       topBox.appendChild(text('p', 'top-net', '月' + signed(top.net) + (top.plan ? '・' + top.plan + 'で計算' : '')));
+      if (top.allCovered) {
+        var cov = document.createElement('p'); cov.className = 'small even'; cov.innerHTML = '聴く本が全部、聴き放題の対象の場合です。対象外の本が混ざると、スタンダードの方が得になったり、損になったりします。<a href="audible-plan/">対象外の本も入れて計算する</a>'; topBox.appendChild(cov);
+      }
+      var tieTry = ties.filter(function (r) { return r !== top && canTry(r); });
+      if (tieTry.length) {
+        topBox.appendChild(text('p', 'small even', tieTry.map(function (r) { return SHORT[r.key]; }).join('・') + 'も同じ額です。' + (tieTry.every(function (r) { return r.fee > top.fee; }) ? '月額が安い方' : '月額と無料体験の長さで決めた順の1つ目') + 'を先に出しています。'));
+      }
       topBox.appendChild(makeLink(top, 'top_pick', rows.indexOf(top) + 1));
       var how = document.createElement('p'); how.className = 'small'; how.innerHTML = '得の額だけで機械的に選んでいます(紹介料の額は関係ありません)。<a href="#faq">選び方</a>'; topBox.appendChild(how);
       topBox.hidden = false;
@@ -354,9 +384,6 @@
       head.appendChild(text('h4', '', NAMES[r.key]));
       var val = document.createElement('p');
       val.className = 'card-net';
-      var mark = text('span', 'mark', net > 0 ? '▲' : net < 0 ? '▼' : '―');
-      mark.setAttribute('aria-hidden', 'true');
-      val.appendChild(mark);
       val.appendChild(document.createTextNode('月' + signed(r.net)));
       head.appendChild(val);
       li.appendChild(head);
@@ -364,18 +391,19 @@
       if (r.even) li.appendChild(text('p', 'small even', r.even));
       if (r.extra) li.appendChild(text('p', 'small', r.extra));
       if (!canTry(r)) {
-        li.appendChild(text('p', 'small', r.used ? '「今入っている」にチェックがあるので、無料体験の案内は出していません。' : '「前に無料体験を使った」にチェックがあるので、無料体験の案内は出していません。'));
+        li.appendChild(text('p', 'small', r.primeNow ? '「プライムに今入っている」にチェックがあるので、無料体験の案内は出していません。' : r.used ? '「今入っている」にチェックがあるので、無料体験の案内は出していません。' : '「前に無料体験を使った」にチェックがあるので、無料体験の案内は出していません。'));
       } else if (net > 0 && (!top || top.key !== r.key)) {
         li.appendChild(makeLink(r, 'card', i + 1));
       }
       list.appendChild(li);
     });
 
-    updateSticky(rows, top, bestOwned, res.pending);
+    updateSticky(rows, top, bestOwned, tieNames);
     lastStatus = rows.length ? msg : '';
     // GA4: 数字が入った行がある時だけ、入力が止まって2秒後、結果が変わった時に1回送る。区分はこの時点の値
+    if (!gaReady) return;  // 画面をそろえ直すだけの時は、送信待ちの分を消さない
     clearTimeout(gaTimer);
-    if (!rows.length || !gaReady) return;
+    if (!rows.length) return;
     var sig = JSON.stringify(rows.map(function (r) { return [r.key, Math.round(r.net)]; }));
     var params = {
       top_service: top ? top.key : 'none',
@@ -401,27 +429,31 @@
   var sticky = document.getElementById('sticky-result');
   var stickyText = document.getElementById('sticky-text');
   var resultInView = false;
-  var formFocused = false;
-  function updateSticky(rows, top, bestOwned, pending) {
-    if (!rows.length) { sticky.hidden = true; return; }
-    var r = top ? SHORT[top.key] + 'が月+' + Math.round(top.net).toLocaleString('ja-JP') + '円 得(目安)'
-      : (bestOwned ? '入っている' + SHORT[bestOwned.key] + 'は月+' + Math.round(bestOwned.net).toLocaleString('ja-JP') + '円 得(目安)' : '今は元が取れる計算のものなし');
+  var hasRows = false;
+  function updateSticky(rows, top, bestOwned, tieNames) {
+    hasRows = !!rows.length;
+    refreshSticky();
+    if (!hasRows) return;
+    var r = top ? tieNames + 'が月+' + Math.round(top.net).toLocaleString('ja-JP') + '円 得(目安)'
+      : (bestOwned ? SHORT[bestOwned.key] + 'は月+' + Math.round(bestOwned.net).toLocaleString('ja-JP') + '円 得(目安)' : '今は元が取れる計算のものなし');
     stickyText.textContent = r;
-    sticky.hidden = resultInView || formFocused;
   }
-  // 入力中は帯を隠して、フォーカスした欄が帯の後ろに入らないようにする
-  form.addEventListener('focusin', function (e) {
-    if (e.target.matches('input, button, summary')) { formFocused = true; sticky.hidden = true; }
-  });
-  form.addEventListener('focusout', function () {
-    formFocused = false;
-    setTimeout(function () { if (!formFocused && document.querySelectorAll('#cards li').length && !resultInView) sticky.hidden = false; }, 50);
-  });
+  // 数字の欄に入力している間と、今さわっているボタンが帯の後ろに入る時は、帯を隠す
+  function refreshSticky() {
+    var a = document.activeElement, busy = false;
+    if (a && form.contains(a)) {
+      var b = a.getBoundingClientRect();
+      busy = a.matches('input[type="number"]') || (b.bottom > window.innerHeight - 120 && b.top < window.innerHeight);
+    }
+    sticky.hidden = !hasRows || resultInView || busy;
+  }
+  form.addEventListener('focusin', refreshSticky);
+  form.addEventListener('focusout', function () { setTimeout(refreshSticky, 50); });
+  window.addEventListener('scroll', refreshSticky, { passive: true });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      resultInView = es[0].isIntersecting;
-      if (resultInView) sticky.hidden = true;
-      else if (document.querySelectorAll('#cards li').length && !formFocused) sticky.hidden = false;
+      resultInView = es[es.length - 1].isIntersecting;
+      refreshSticky();
     }).observe(out);
   }
 
@@ -556,4 +588,12 @@
   });
   render(compute());
   gaReady = true;  // 読み込み直後(ブラウザが入力値を戻した時)は送らない
+  // 別のページから戻った時は、ブラウザが入力値を戻すのが上の計算より後なので、画面をもう一度そろえる
+  window.addEventListener('pageshow', function () {
+    gaReady = false;
+    syncStudent();
+    syncSections();
+    render(compute());
+    gaReady = true;
+  });
 })();

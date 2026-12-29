@@ -106,9 +106,9 @@ legend.label { font-weight: 700; margin-bottom: 2px; }
 .card-net { margin: 0; font-weight: 700; font-size: 1.1rem; }
 .is-gain .card-net { color: var(--gain); }
 .is-loss .card-net { color: var(--loss); }
-.mark { font-size: 0.8em; margin-right: 4px; }
 .small { font-size: 0.86rem; color: var(--muted); margin: 6px 0 0; }
 .small.even { color: var(--ink); }
+#top-pick .small.even { margin-bottom: 14px; }
 .link-trial { display: inline-block; margin-top: 8px; font-weight: 700; padding: 6px 0; min-height: 44px; }
 .quick-answers { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 20px; }
 .quick-answers h2 { font-size: 1rem; margin: 0 0 6px; }
@@ -191,7 +191,7 @@ legend.label { font-weight: 700; margin-bottom: 2px; }
   .intro { grid-template-columns: 1.05fr 1fr; }
   .intro .hero-art { margin: 28px 0 0; }
 }
-.has-lines .carea, .has-lines .cxlabels, .has-lines .cunit { margin-right: 7.2em; }
+.has-lines .carea, .has-lines .cxlabels, .has-lines .cunit { margin-right: 7.2rem; }
 .cline-label { left: 100%; right: auto; top: -0.75em; margin-left: 6px; width: 7em; white-space: normal; line-height: 1.25; padding: 0; background: none; }
 #top-pick::after { content: ""; display: block; clear: both; }
 .top-art { float: right; width: 34%; max-width: 200px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin: 0 0 8px 12px; }
